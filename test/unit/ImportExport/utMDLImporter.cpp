@@ -235,6 +235,8 @@ TEST_F(utMDLImporter, MDL7BoneHierarchyNoOOB) {
     writeU16(30, 28);                                // skin_stc_size
     writeU16(32, 16);                                // colorvalue_stc_size
     writeU16(36, 8);                                 // skinpoint_stc_size
+    writeU16(40, 16);                                // mainvertex_stc_size
+    writeU16(42, 16);                                // framevertex_stc_size
 
     // Bone 0: root bone (0xffff)
     writeU16(kHeaderSize, 0xFFFF);
@@ -285,6 +287,8 @@ TEST_F(utMDLImporter, MDL7BoneCountCollidingWithRootMarkerRejected) {
     buf[30] = 28;        // skin_stc_size
     buf[32] = 16;        // colorvalue_stc_size
     buf[36] = 8;         // skinpoint_stc_size
+    buf[40] = 16;        // mainvertex_stc_size
+    buf[42] = 16;        // framevertex_stc_size
     const size_t lastBone = kHeaderSize + (kNumBones - 1) * kBoneSize;
     buf[lastBone] = buf[lastBone + 1] = 0xFF;
     buf[lastBone + kBoneSize] = 1;              // typ = triangle mesh
